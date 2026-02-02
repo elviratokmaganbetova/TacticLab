@@ -1,0 +1,1251 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TacticLab: Junior League</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div id="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                    <rect x="5" y="5" width="30" height="30" fill="#3a7e4f" rx="5"/>
+                    <circle cx="20" cy="20" r="8" fill="white" stroke="#333" stroke-width="1"/>
+                    <path d="M20 12 L20 28 M12 20 L28 20" stroke="#333" stroke-width="1"/>
+                </svg>
+                <h1>TacticLab: Junior League</h1>
+            </div>
+            <nav id="main-nav">
+                <button class="nav-button active" data-screen="home">Главная</button>
+                <button class="nav-button" data-screen="team">Моя Команда</button>
+                <button class="nav-button" data-screen="tactics">Тактика</button>
+                <button class="nav-button" data-screen="match">Матч</button>
+                <button class="nav-button" data-screen="analysis">Анализ</button>
+                <button class="nav-button" data-screen="development">Развитие</button>
+            </nav>
+        </header>
+        
+        <main id="content">
+            <section id="home-screen" class="screen active">
+                <div class="welcome-container">
+                    <h2>Добро пожаловать в Тактическую Лабораторию!</h2>
+                    <p>Ваш инструмент для развития юниорской футбольной команды</p>
+                    
+                    <div class="scenario-card">
+                        <h3>Турнирный Путь</h3>
+                        <p>Проведите команду "Искра U16" через серию из 5 товарищеских матчей, подготовив её к важному турниру.</p>
+                        <ul>
+                            <li>Опробуйте минимум 3 разные тактические схемы</li>
+                            <li>Активно используйте замены для оценки игроков скамейки</li>
+                            <li>Добейтесь прогресса в тактической выучке молодых игроков</li>
+                        </ul>
+                        <button id="start-scenario" class="primary-button">Начать сценарий</button>
+                    </div>
+                    
+                    <div class="features-container">
+                        <div class="feature">
+                            <svg width="60" height="60" viewBox="0 0 60 60">
+                                <circle cx="30" cy="30" r="25" fill="#f0f0f0" stroke="#3a7e4f" stroke-width="2"/>
+                                <path d="M20,30 L27,37 L40,23" stroke="#3a7e4f" stroke-width="3" fill="none"/>
+                            </svg>
+                            <h4>Реалистичный симулятор</h4>
+                            <p>Созданный совместно с профессиональными тренерами</p>
+                        </div>
+                        <div class="feature">
+                            <svg width="60" height="60" viewBox="0 0 60 60">
+                                <rect x="15" y="15" width="30" height="30" fill="#f0f0f0" stroke="#3a7e4f" stroke-width="2"/>
+                                <line x1="15" y1="25" x2="45" y2="25" stroke="#3a7e4f" stroke-width="2"/>
+                                <line x1="15" y1="35" x2="45" y2="35" stroke="#3a7e4f" stroke-width="2"/>
+                                <line x1="25" y1="15" x2="25" y2="45" stroke="#3a7e4f" stroke-width="2"/>
+                                <line x1="35" y1="15" x2="35" y2="45" stroke="#3a7e4f" stroke-width="2"/>
+                            </svg>
+                            <h4>Глубокая тактика</h4>
+                            <p>Разнообразные схемы и роли для экспериментов</p>
+                        </div>
+                        <div class="feature">
+                            <svg width="60" height="60" viewBox="0 0 60 60">
+                                <path d="M15,45 L15,20 L45,20 L45,45" stroke="#3a7e4f" stroke-width="2" fill="none"/>
+                                <path d="M10,45 L50,45" stroke="#3a7e4f" stroke-width="2"/>
+                                <path d="M20,20 L20,15 L40,15 L40,20" stroke="#3a7e4f" stroke-width="2" fill="none"/>
+                                <path d="M25,30 L35,30 M25,37 L35,37" stroke="#3a7e4f" stroke-width="2"/>
+                            </svg>
+                            <h4>Комплексный анализ</h4>
+                            <p>Подробная статистика и визуализация данных</p>
+                        </div>
+                        <div class="feature">
+                            <svg width="60" height="60" viewBox="0 0 60 60">
+                                <circle cx="30" cy="20" r="10" fill="#f0f0f0" stroke="#3a7e4f" stroke-width="2"/>
+                                <path d="M20,40 C20,32 40,32 40,40" stroke="#3a7e4f" stroke-width="2" fill="none"/>
+                                <path d="M25,50 L35,50 M30,40 L30,50" stroke="#3a7e4f" stroke-width="2"/>
+                            </svg>
+                            <h4>Развитие игроков</h4>
+                            <p>Отслеживание прогресса и потенциала</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="team-screen" class="screen">
+                <div class="section-header">
+                    <h2>Моя Команда: Искра U16</h2>
+                    <div class="actions">
+                        <button class="secondary-button">Просмотр состава</button>
+                        <button class="secondary-button">Физическое состояние</button>
+                        <button class="secondary-button">Статистика</button>
+                    </div>
+                </div>
+                
+                <div class="team-container">
+                    <div class="squad-list">
+                        <div class="position-group">
+                            <h3>Вратари</h3>
+                            <ul class="players-list">
+                                <!-- Будет заполнено динамически -->
+                            </ul>
+                        </div>
+                        <div class="position-group">
+                            <h3>Защитники</h3>
+                            <ul class="players-list">
+                                <!-- Будет заполнено динамически -->
+                            </ul>
+                        </div>
+                        <div class="position-group">
+                            <h3>Полузащитники</h3>
+                            <ul class="players-list">
+                                <!-- Будет заполнено динамически -->
+                            </ul>
+                        </div>
+                        <div class="position-group">
+                            <h3>Нападающие</h3>
+                            <ul class="players-list">
+                                <!-- Будет заполнено динамически -->
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="player-details">
+                        <div class="player-card">
+                            <div class="player-header">
+                                <div class="player-number">10</div>
+                                <h3 class="player-name">Дамир Ахметов</h3>
+                                <div class="player-position">Центральный полузащитник</div>
+                            </div>
+                            
+                            <div class="player-attributes">
+                                <div class="attribute-group">
+                                    <h4>Физические</h4>
+                                    <div class="attribute"><span>Скорость</span><div class="progress-bar"><div style="width: 65%"></div></div><span>65</span></div>
+                                    <div class="attribute"><span>Выносливость</span><div class="progress-bar"><div style="width: 70%"></div></div><span>70</span></div>
+                                    <div class="attribute"><span>Сила</span><div class="progress-bar"><div style="width: 60%"></div></div><span>60</span></div>
+                                </div>
+                                
+                                <div class="attribute-group">
+                                    <h4>Технические</h4>
+                                    <div class="attribute"><span>Пас</span><div class="progress-bar"><div style="width: 78%"></div></div><span>78</span></div>
+                                    <div class="attribute"><span>Контроль мяча</span><div class="progress-bar"><div style="width: 75%"></div></div><span>75</span></div>
+                                    <div class="attribute"><span>Видение поля</span><div class="progress-bar"><div style="width: 80%"></div></div><span>80</span></div>
+                                </div>
+                                
+                                <div class="attribute-group">
+                                    <h4>Ментальные</h4>
+                                    <div class="attribute"><span>Принятие решений</span><div class="progress-bar"><div style="width: 72%"></div></div><span>72</span></div>
+                                    <div class="attribute"><span>Позиционирование</span><div class="progress-bar"><div style="width: 68%"></div></div><span>68</span></div>
+                                    <div class="attribute"><span>Тактическое понимание</span><div class="progress-bar"><div style="width: 75%"></div></div><span>75</span></div>
+                                </div>
+                            </div>
+                            
+                            <div class="player-development">
+                                <h4>Прогресс развития</h4>
+                                <div class="development-chart">
+                                    <!-- Здесь будет диаграмма -->
+                                </div>
+                                <div class="potential">
+                                    <span>Потенциал:</span>
+                                    <div class="stars">★★★★☆</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="tactics-screen" class="screen">
+                <div class="section-header">
+                    <h2>Тактическая доска</h2>
+                    <div class="actions">
+                        <select id="formation-select">
+                            <option value="4-4-2">4-4-2</option>
+                            <option value="4-3-3">4-3-3</option>
+                            <option value="3-5-2">3-5-2</option>
+                            <option value="4-2-3-1">4-2-3-1</option>
+                            <option value="5-3-2">5-3-2</option>
+                        </select>
+                        <button class="secondary-button">Сохранить схему</button>
+                        <button class="secondary-button">Загрузить схему</button>
+                    </div>
+                </div>
+                
+                <div class="tactics-container">
+                    <div class="pitch-container">
+                        <div class="pitch">
+                            <!-- Футбольное поле и игроки будут отрисованы с помощью SVG или canvas -->
+                        </div>
+                    </div>
+                    
+                    <div class="tactics-settings">
+                        <div class="settings-tabs">
+                            <button class="tab-button active" data-tab="formation">Схема</button>
+                            <button class="tab-button" data-tab="roles">Роли</button>
+                            <button class="tab-button" data-tab="instructions">Инструкции</button>
+                            <button class="tab-button" data-tab="set-pieces">Стандарты</button>
+                        </div>
+                        
+                        <div class="tab-content active" id="formation-tab">
+                            <h3>Схема: 4-4-2</h3>
+                            <div class="formations-presets">
+                                <div class="preset" data-formation="4-4-2-classic">Классическая</div>
+                                <div class="preset" data-formation="4-4-2-diamond">Ромб</div>
+                                <div class="preset" data-formation="4-4-2-flat">Плоская</div>
+                            </div>
+                            <div class="formation-description">
+                                <p>Классическая 4-4-2 предлагает сбалансированное расположение с двумя форвардами, четырьмя полузащитниками и четырьмя защитниками.</p>
+                                <ul>
+                                    <li><strong>Сильные стороны:</strong> Сбалансированность, прикрытие всех зон поля</li>
+                                    <li><strong>Слабые стороны:</strong> Может уступать в центре поля против 3-х центральных полузащитников</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="roles-tab">
+                            <h3>Роли игроков</h3>
+                            <div class="player-roles">
+                                <div class="role-item">
+                                    <span class="player-number">1</span>
+                                    <span class="player-name">Арман Нурланов</span>
+                                    <select class="role-select">
+                                        <option value="gk-sweeper">Вратарь-свипер</option>
+                                        <option value="gk-traditional" selected>Классический вратарь</option>
+                                    </select>
+                                </div>
+                                <!-- Больше ролей будет добавлено динамически -->
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="instructions-tab">
+                            <h3>Командные инструкции</h3>
+                            <div class="instruction-group">
+                                <h4>Линия обороны</h4>
+                                <div class="slider-control">
+                                    <span>Глубокая</span>
+                                    <input type="range" min="1" max="10" value="5">
+                                    <span>Высокая</span>
+                                </div>
+                            </div>
+                            <div class="instruction-group">
+                                <h4>Прессинг</h4>
+                                <div class="slider-control">
+                                    <span>Низкий</span>
+                                    <input type="range" min="1" max="10" value="6">
+                                    <span>Интенсивный</span>
+                                </div>
+                            </div>
+                            <div class="instruction-group">
+                                <h4>Ширина атаки</h4>
+                                <div class="slider-control">
+                                    <span>Узкая</span>
+                                    <input type="range" min="1" max="10" value="7">
+                                    <span>Широкая</span>
+                                </div>
+                            </div>
+                            <div class="instruction-group">
+                                <h4>Темп игры</h4>
+                                <div class="slider-control">
+                                    <span>Медленный</span>
+                                    <input type="range" min="1" max="10" value="5">
+                                    <span>Быстрый</span>
+                                </div>
+                            </div>
+                            <div class="instruction-group">
+                                <h4>Стиль передач</h4>
+                                <div class="slider-control">
+                                    <span>Короткие</span>
+                                    <input type="range" min="1" max="10" value="4">
+                                    <span>Длинные</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="set-pieces-tab">
+                            <h3>Стандартные положения</h3>
+                            <div class="set-piece-types">
+                                <button class="set-piece-button active" data-piece="corners">Угловые</button>
+                                <button class="set-piece-button" data-piece="free-kicks">Штрафные</button>
+                                <button class="set-piece-button" data-piece="throw-ins">Ауты</button>
+                                <button class="set-piece-button" data-piece="penalties">Пенальти</button>
+                            </div>
+                            <div class="set-piece-setup">
+                                <div class="mini-pitch">
+                                    <!-- Мини-поле для настройки стандартов -->
+                                </div>
+                                <div class="set-piece-players">
+                                    <h4>Исполнители</h4>
+                                    <div class="player-role">
+                                        <span>Основной исполнитель</span>
+                                        <select>
+                                            <option value="10">10 - Дамир Ахметов</option>
+                                            <option value="7">7 - Казбек Абдуллаев</option>
+                                        </select>
+                                    </div>
+                                    <div class="player-role">
+                                        <span>Запасной исполнитель</span>
+                                        <select>
+                                            <option value="7">7 - Казбек Абдуллаев</option>
+                                            <option value="8">8 - Нурлан Касымов</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="match-screen" class="screen">
+                <div class="section-header">
+                    <h2>Матч: Искра U16 — Динамо U16</h2>
+                    <div class="match-score">
+                        <span class="team1">Искра U16</span>
+                        <div class="score">
+                            <span class="score1">0</span>
+                            <span>:</span>
+                            <span class="score2">0</span>
+                        </div>
+                        <span class="team2">Динамо U16</span>
+                    </div>
+                    <div class="match-time">
+                        <span class="current-time">00:00</span>
+                        <div class="time-controls">
+                            <button class="time-button play-pause">▶</button>
+                            <button class="time-button speed" data-speed="1">1x</button>
+                            <button class="time-button speed" data-speed="2">2x</button>
+                            <button class="time-button speed" data-speed="4">4x</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="match-container">
+                    <div class="match-visualization">
+                        <div class="pitch-view">
+                            <!-- 2D/3D визуализация матча -->
+                        </div>
+                        <div class="match-log">
+                            <div class="log-header">
+                                <h3>События матча</h3>
+                                <button class="clear-log">Очистить</button>
+                            </div>
+                            <div class="log-entries">
+                                <!-- События матча -->
+                                <div class="log-entry">
+                                    <span class="time">00:00</span>
+                                    <span class="event">Начало матча!</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="match-controls">
+                        <div class="control-tabs">
+                            <button class="tab-button active" data-tab="quick">Быстрые указания</button>
+                            <button class="tab-button" data-tab="subs">Замены</button>
+                            <button class="tab-button" data-tab="tactics">Тактика</button>
+                            <button class="tab-button" data-tab="stats">Статистика</button>
+                        </div>
+                        
+                        <div class="tab-content active" id="quick-tab">
+                            <h3>Быстрые указания</h3>
+                            <div class="quick-instructions">
+                                <button class="instruction-button">Играть шире</button>
+                                <button class="instruction-button">Прессинговать выше</button>
+                                <button class="instruction-button">Успокоить игру</button>
+                                <button class="instruction-button">Ускорить темп</button>
+                                <button class="instruction-button">Играть через фланги</button>
+                                <button class="instruction-button">Больше навесов</button>
+                                <button class="instruction-button">Игра низом</button>
+                                <button class="instruction-button">Активнее прессинг</button>
+                            </div>
+                            
+                            <div class="individual-instructions">
+                                <h4>Индивидуальные указания</h4>
+                                <div class="player-select">
+                                    <select id="player-instruction">
+                                        <option value="">Выберите игрока</option>
+                                        <!-- Список игроков -->
+                                    </select>
+                                    <select id="individual-action">
+                                        <option value="">Выберите указание</option>
+                                        <option value="attack-more">Атаковать активнее</option>
+                                        <option value="defend-more">Сосредоточиться на обороне</option>
+                                        <option value="mark-player">Персональная опека</option>
+                                        <option value="shoot-more">Больше бить по воротам</option>
+                                    </select>
+                                    <button class="apply-instruction">Применить</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="subs-tab">
+                            <h3>Замены</h3>
+                            <div class="current-squad">
+                                <div class="playing-eleven">
+                                    <h4>На поле</h4>
+                                    <ul class="player-list">
+                                        <!-- Список игроков на поле -->
+                                    </ul>
+                                </div>
+                                <div class="bench">
+                                    <h4>На скамейке</h4>
+                                    <ul class="player-list">
+                                        <!-- Список игроков на скамейке -->
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="substitution-controls">
+                                <div class="substitution">
+                                    <div class="player-out">
+                                        <span>Кого заменить:</span>
+                                        <select id="player-out-select">
+                                            <option value="">Выберите игрока</option>
+                                            <!-- Игроки на поле -->
+                                        </select>
+                                    </div>
+                                    <div class="player-in">
+                                        <span>Кого выпустить:</span>
+                                        <select id="player-in-select">
+                                            <option value="">Выберите игрока</option>
+                                            <!-- Игроки на скамейке -->
+                                        </select>
+                                    </div>
+                                    <button class="make-sub-button">Сделать замену</button>
+                                </div>
+                                <div class="sub-info">
+                                    <span>Осталось замен: <strong>3</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="match-tactics-tab">
+                            <h3>Изменение тактики</h3>
+                            <div class="formation-change">
+                                <h4>Схема</h4>
+                                <div class="formation-buttons">
+                                    <button class="formation-button active" data-formation="4-4-2">4-4-2</button>
+                                    <button class="formation-button" data-formation="4-3-3">4-3-3</button>
+                                    <button class="formation-button" data-formation="3-5-2">3-5-2</button>
+                                    <button class="formation-button" data-formation="5-4-1">5-4-1</button>
+                                    <button class="formation-button" data-formation="4-2-3-1">4-2-3-1</button>
+                                </div>
+                            </div>
+                            <div class="mentality-change">
+                                <h4>Менталитет</h4>
+                                <div class="mentality-buttons">
+                                    <button class="mentality-button" data-mentality="ultra-defensive">Ультра оборонительный</button>
+                                    <button class="mentality-button" data-mentality="defensive">Оборонительный</button>
+                                    <button class="mentality-button active" data-mentality="balanced">Сбалансированный</button>
+                                    <button class="mentality-button" data-mentality="attacking">Атакующий</button>
+                                    <button class="mentality-button" data-mentality="ultra-attacking">Ультра атакующий</button>
+                                </div>
+                            </div>
+                            <div class="quick-sliders">
+                                <div class="slider-item">
+                                    <span>Темп</span>
+                                    <input type="range" min="1" max="10" value="5">
+                                </div>
+                                <div class="slider-item">
+                                    <span>Прессинг</span>
+                                    <input type="range" min="1" max="10" value="5">
+                                </div>
+                            </div>
+                            <button class="apply-tactic-changes">Применить изменения</button>
+                        </div>
+                        
+                        <div class="tab-content" id="match-stats-tab">
+                            <h3>Текущая статистика</h3>
+                            <div class="live-stats">
+                                <div class="stat-item">
+                                    <span class="team1-stat">5</span>
+                                    <span class="stat-name">Удары</span>
+                                    <span class="team2-stat">3</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="team1-stat">2</span>
+                                    <span class="stat-name">Удары в створ</span>
+                                    <span class="team2-stat">1</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="team1-stat">58%</span>
+                                    <span class="stat-name">Владение мячом</span>
+                                    <span class="team2-stat">42%</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="team1-stat">3</span>
+                                    <span class="stat-name">Угловые</span>
+                                    <span class="team2-stat">1</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="team1-stat">85%</span>
+                                    <span class="stat-name">Точность передач</span>
+                                    <span class="team2-stat">78%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="analysis-screen" class="screen">
+                <div class="section-header">
+                    <h2>Послематчевый анализ</h2>
+                    <div class="actions">
+                        <select id="match-select">
+                            <option value="match1">Искра U16 - Динамо U16 (2:1)</option>
+                            <option value="match2">Спартак U16 - Искра U16 (0:0)</option>
+                        </select>
+                        <button class="secondary-button">Экспорт отчета</button>
+                    </div>
+                </div>
+                
+                <div class="analysis-container">
+                    <div class="analysis-tabs">
+                        <button class="tab-button active" data-tab="overview">Обзор</button>
+                        <button class="tab-button" data-tab="stats">Статистика</button>
+                        <button class="tab-button" data-tab="heatmaps">Тепловые карты</button>
+                        <button class="tab-button" data-tab="passes">Карта передач</button>
+                        <button class="tab-button" data-tab="shots">Карта ударов</button>
+                        <button class="tab-button" data-tab="players">Оценки игроков</button>
+                        <button class="tab-button" data-tab="tactics">Тактический анализ</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="overview-tab">
+                        <div class="match-summary">
+                            <div class="match-info">
+                                <h3>Искра U16 2:1 Динамо U16</h3>
+                                <p>Товарищеский матч • 15.09.2023</p>
+                            </div>
+                            <div class="match-goals">
+                                <h4>Забитые голы</h4>
+                                <div class="goal">
+                                    <span class="time">23'</span>
+                                    <span class="player">Никита Волков</span>
+                                    <span class="assist">(А. Смирнов)</span>
+                                </div>
+                                <div class="goal">
+                                    <span class="time">67'</span>
+                                    <span class="player">Михаил Козлов</span>
+                                    <span class="assist">(Д. Орлов)</span>
+                                </div>
+                            </div>
+                            <div class="match-key-events">
+                                <h4>Ключевые события</h4>
+                                <ul>
+                                    <li><span class="time">32'</span> Желтая карточка: Иван Соколов</li>
+                                    <li><span class="time">45'</span> Замена: Павел Лебедев → Сергей Морозов</li>
+                                    <li><span class="time">55'</span> Гол соперника: Артем Кузнецов</li>
+                                    <li><span class="time">78'</span> Тактическое изменение: переход на 5-4-1</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="coach-feedback">
+                            <h3>Анализ тренера</h3>
+                            <div class="feedback-item">
+                                <h4>Сильные стороны</h4>
+                                <ul>
+                                    <li>Эффективное владение мячом (58%)</li>
+                                    <li>Высокая точность передач (85%)</li>
+                                    <li>Эффективное использование фланговых атак</li>
+                                </ul>
+                            </div>
+                            <div class="feedback-item">
+                                <h4>Области для улучшения</h4>
+                                <ul>
+                                    <li>Низкая реализация моментов (2 гола из 15 ударов)</li>
+                                    <li>Потеря концентрации при обороне стандартных положений</li>
+                                    <li>Недостаточное прикрытие зоны между линиями</li>
+                                </ul>
+                            </div>
+                            <div class="feedback-item">
+                                <h4>Тактические рекомендации</h4>
+                                <ul>
+                                    <li>Продолжить работу над завершением атак</li>
+                                    <li>Отработать оборону стандартных положений</li>
+                                    <li>Рассмотреть более плотное взаимодействие между линиями защиты и полузащиты</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="stats-tab">
+                        <h3>Подробная статистика матча</h3>
+                        <div class="stats-comparison">
+                            <div class="stat-group">
+                                <h4>Атакующие действия</h4>
+                                <div class="stat-row">
+                                    <span class="team1-value">15</span>
+                                    <span class="stat-label">Всего ударов</span>
+                                    <span class="team2-value">8</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="team1-value">7</span>
+                                    <span class="stat-label">Удары в створ</span>
+                                    <span class="team2-value">3</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="team1-value">6</span>
+                                    <span class="stat-label">Угловые</span>
+                                    <span class="team2-value">2</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="team1-value">3</span>
+                                    <span class="stat-label">Офсайды</span>
+                                    <span class="team2-value">1</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-group">
+                                <h4>Владение и передачи</h4>
+                                <div class="stat-row">
+                                    <span class="team1-value">58%</span>
+                                    <span class="stat-label">Владение мячом</span>
+                                    <span class="team2-value">42%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="team1-value">423</span>
+                                    <span class="stat-label">Всего передач</span>
+                                    <span class="team2-value">302</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="team1-value">85%</span>
+                                    <span class="stat-label">Точность передач</span>
+                                    <span class="team2-value">78%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="team1-value">47</span>
+                                    <span class="stat-label">Передачи в финальную треть</span>
+                                    <span class="team2-value">32</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-group">
+                                <h4>Оборонительные действия</h4>
+                                <div class="stat-row">
+                                    <span class="team1-value">18</span>
+                                    <span class="stat-label">Отборы</span>
+                                    <span class="team2-value">22</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="team1-value">12</span>
+                                    <span class="stat-label">Перехваты</span>
+                                    <span class="team2-value">9</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="team1-value">15</span>
+                                    <span class="stat-label">Выигранные единоборства</span>
+                                    <span class="team2-value">12</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="team1-value">2</span>
+                                    <span class="stat-label">Желтые карточки</span>
+                                    <span class="team2-value">1</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="stats-charts">
+                            <div class="chart-container">
+                                <h4>Динамика владения мячом</h4>
+                                <canvas id="possession-chart"></canvas>
+                            </div>
+                            <div class="chart-container">
+                                <h4>Удары по времени</h4>
+                                <canvas id="shots-timeline-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="heatmaps-tab">
+                        <h3>Тепловые карты активности</h3>
+                        <div class="heatmap-controls">
+                            <select id="player-heatmap-select">
+                                <option value="team">Вся команда</option>
+                                <option value="defense">Линия защиты</option>
+                                <option value="midfield">Линия полузащиты</option>
+                                <option value="attack">Линия атаки</option>
+                                <!-- Отдельные игроки будут добавлены динамически -->
+                            </select>
+                            <div class="period-selector">
+                                <button class="period-button active" data-period="full">Весь матч</button>
+                                <button class="period-button" data-period="first">1-й тайм</button>
+                                <button class="period-button" data-period="second">2-й тайм</button>
+                            </div>
+                        </div>
+                        <div class="heatmap-display">
+                            <div class="pitch-heatmap">
+                                <!-- Здесь будет отображаться тепловая карта -->
+                            </div>
+                            <div class="heatmap-analysis">
+                                <h4>Анализ активности</h4>
+                                <p>Команда показала высокую активность в центральной зоне поля с акцентом на правый фланг. Это согласуется с тактической установкой на использование быстрых фланговых атак.</p>
+                                <ul>
+                                    <li><strong>Сильная зона:</strong> Правый фланг и центральная зона</li>
+                                    <li><strong>Слабая зона:</strong> Левый фланг в последней трети поля</li>
+                                    <li><strong>Рекомендация:</strong> Увеличить активность на левом фланге для более сбалансированной атаки</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="passes-tab">
+                        <h3>Карта передач</h3>
+                        <div class="pass-map-controls">
+                            <select id="pass-map-type">
+                                <option value="all">Все передачи</option>
+                                <option value="successful">Успешные передачи</option>
+                                <option value="unsuccessful">Неудачные передачи</option>
+                                <option value="forward">Передачи вперед</option>
+                                <option value="final-third">Передачи в финальную треть</option>
+                            </select>
+                            <select id="pass-map-player">
+                                <option value="team">Вся команда</option>
+                                <!-- Отдельные игроки будут добавлены динамически -->
+                            </select>
+                        </div>
+                        <div class="pass-map-display">
+                            <div class="pitch-pass-map">
+                                <!-- Здесь будет отображаться карта передач -->
+                            </div>
+                            <div class="pass-map-analysis">
+                                <h4>Анализ передач</h4>
+                                <div class="pass-stats">
+                                    <div class="pass-stat-item">
+                                        <span class="stat-value">423</span>
+                                        <span class="stat-label">Всего передач</span>
+                                    </div>
+                                    <div class="pass-stat-item">
+                                        <span class="stat-value">85%</span>
+                                        <span class="stat-label">Точность</span>
+                                    </div>
+                                    <div class="pass-stat-item">
+                                        <span class="stat-value">47</span>
+                                        <span class="stat-label">В финальную треть</span>
+                                    </div>
+                                    <div class="pass-stat-item">
+                                        <span class="stat-value">12</span>
+                                        <span class="stat-label">Ключевые передачи</span>
+                                    </div>
+                                </div>
+                                <div class="pass-connections">
+                                    <h5>Сильнейшие связки</h5>
+                                    <div class="connection-item">
+                                        <span class="players">Смирнов → Волков:</span>
+                                        <span class="count">24 передачи</span>
+                                    </div>
+                                    <div class="connection-item">
+                                        <span class="players">Орлов → Смирнов:</span>
+                                        <span class="count">19 передач</span>
+                                    </div>
+                                    <div class="connection-item">
+                                        <span class="players">Соколов → Орлов:</span>
+                                        <span class="count">17 передач</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="shots-tab">
+                        <h3>Карта ударов</h3>
+                        <div class="shot-map-controls">
+                            <select id="shot-map-type">
+                                <option value="all">Все удары</option>
+                                <option value="on-target">Удары в створ</option>
+                                <option value="goals">Голы</option>
+                                <option value="blocked">Блокированные удары</option>
+                            </select>
+                            <select id="shot-map-player">
+                                <option value="team">Вся команда</option>
+                                <!-- Отдельные игроки будут добавлены динамически -->
+                            </select>
+                        </div>
+                        <div class="shot-map-display">
+                            <div class="pitch-shot-map">
+                                <!-- Здесь будет отображаться карта ударов -->
+                            </div>
+                            <div class="shot-map-analysis">
+                                <h4>Анализ ударов</h4>
+                                <div class="shot-stats">
+                                    <div class="shot-stat-item">
+                                        <span class="stat-value">15</span>
+                                        <span class="stat-label">Всего ударов</span>
+                                    </div>
+                                    <div class="shot-stat-item">
+                                        <span class="stat-value">7</span>
+                                        <span class="stat-label">В створ</span>
+                                    </div>
+                                    <div class="shot-stat-item">
+                                        <span class="stat-value">2</span>
+                                        <span class="stat-label">Голы</span>
+                                    </div>
+                                    <div class="shot-stat-item">
+                                        <span class="stat-value">13.4%</span>
+                                        <span class="stat-label">Конверсия</span>
+                                    </div>
+                                </div>
+                                <div class="xg-analysis">
+                                    <h5>Анализ xG (ожидаемые голы)</h5>
+                                    <div class="xg-item">
+                                        <span class="xg-label">xG команды:</span>
+                                        <span class="xg-value">2.3</span>
+                                    </div>
+                                    <div class="xg-item">
+                                        <span class="xg-label">Фактические голы:</span>
+                                        <span class="xg-value">2</span>
+                                    </div>
+                                    <div class="xg-item">
+                                        <span class="xg-label">xG соперника:</span>
+                                        <span class="xg-value">0.8</span>
+                                    </div>
+                                    <div class="xg-item">
+                                        <span class="xg-label">Фактические голы соперника:</span>
+                                        <span class="xg-value">1</span>
+                                    </div>
+                                </div>
+                                <p class="shot-recommendation">Команда создала достаточно моментов для 2.3 ожидаемых голов, что близко к фактическим 2 голам. Однако, есть потенциал для улучшения реализации из центральной зоны.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="players-tab">
+                        <h3>Индивидуальные оценки игроков</h3>
+                        <div class="player-ratings">
+                            <table class="ratings-table">
+                                <thead>
+                                    <tr>
+                                        <th>№</th>
+                                        <th>Игрок</th>
+                                        <th>Поз.</th>
+                                        <th>Оценка</th>
+                                        <th>Мин.</th>
+                                        <th>Голы</th>
+                                        <th>Асс.</th>
+                                        <th>Удары</th>
+                                        <th>Пас %</th>
+                                        <th>Едино.</th>
+                                        <th>Отборы</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Данные будут заполнены динамически -->
+                                    <tr>
+                                        <td>1</td>
+                                        <td class="player-name">Арман Нурланов</td>
+                                        <td>ВР</td>
+                                        <td class="rating">7.2</td>
+                                        <td>90</td>
+                                        <td>0</td>
+                                        <td>0</td>
+                                        <td>0</td>
+                                        <td>92%</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td class="player-name">Ерлан Сериков</td>
+                                        <td>ЦЗ</td>
+                                        <td class="rating">6.8</td>
+                                        <td>90</td>
+                                        <td>0</td>
+                                        <td>0</td>
+                                        <td>0</td>
+                                        <td>87%</td>
+                                        <td>7/9</td>
+                                        <td>3</td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td class="player-name">Нурлан Касымов</td>
+                                        <td>ЦП</td>
+                                        <td class="rating">8.1</td>
+                                        <td>90</td>
+                                        <td>0</td>
+                                        <td>1</td>
+                                        <td>2</td>
+                                        <td>92%</td>
+                                        <td>6/8</td>
+                                        <td>2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>10</td>
+                                        <td class="player-name">Дамир Ахметов</td>
+                                        <td>АП</td>
+                                        <td class="rating">7.9</td>
+                                        <td>90</td>
+                                        <td>0</td>
+                                        <td>1</td>
+                                        <td>3</td>
+                                        <td>89%</td>
+                                        <td>3/5</td>
+                                        <td>1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td class="player-name">Казбек Абдуллаев</td>
+                                        <td>ПФ</td>
+                                        <td class="rating">8.4</td>
+                                        <td>90</td>
+                                        <td>1</td>
+                                        <td>0</td>
+                                        <td>4</td>
+                                        <td>83%</td>
+                                        <td>5/8</td>
+                                        <td>0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="player-insights">
+                            <h4>Ключевые выводы</h4>
+                            <div class="insights-container">
+                                <div class="insight-item">
+                                    <h5>Лучший игрок</h5>
+                                    <div class="player-insight">
+                                        <span class="player">Казбек Абдуллаев (8.4)</span>
+                                        <p>Забил решающий гол, был активен на правом фланге, выиграл 5 из 8 единоборств.</p>
+                                    </div>
+                                </div>
+                                <div class="insight-item">
+                                    <h5>Прогресс развития</h5>
+                                    <div class="player-insight">
+                                        <span class="player">Нурлан Касымов</span>
+                                        <p>Показал существенный прогресс в тактическом понимании и принятии решений (+3% к тактическим атрибутам).</p>
+                                    </div>
+                                    <div class="player-insight">
+                                        <span class="player">Дамир Ахметов</span>
+                                        <p>Улучшил видение поля, что привело к ассисту (+2% к параметру "Видение поля").</p>
+                                    </div>
+                                </div>
+                                <div class="insight-item">
+                                    <h5>Области для работы</h5>
+                                    <div class="player-insight">
+                                        <span class="player">Ерлан Сериков</span>
+                                        <p>Нужно улучшить позиционирование при высоком прессинге соперника.</p>
+                                    </div>
+                                    <div class="player-insight">
+                                        <span class="player">Рустем Бекенов</span>
+                                        <p>Быстрее возвращаться в оборону после потери мяча.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="tactics-tab">
+                        <h3>Тактический анализ</h3>
+                        <div class="tactics-efficiency">
+                            <h4>Эффективность использованных схем</h4>
+                            <div class="formation-efficiency">
+                                <div class="formation-item">
+                                    <div class="formation-name">4-4-2 (0'-45')</div>
+                                    <div class="formation-stats">
+                                        <div class="stat-item">
+                                            <span class="stat-label">Владение</span>
+                                            <span class="stat-value">55%</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Удары</span>
+                                            <span class="stat-value">6</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Голы</span>
+                                            <span class="stat-value">1</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">xG</span>
+                                            <span class="stat-value">1.2</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="formation-item">
+                                    <div class="formation-name">4-3-3 (46'-77')</div>
+                                    <div class="formation-stats">
+                                        <div class="stat-item">
+                                            <span class="stat-label">Владение</span>
+                                            <span class="stat-value">62%</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Удары</span>
+                                            <span class="stat-value">7</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Голы</span>
+                                            <span class="stat-value">1</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">xG</span>
+                                            <span class="stat-value">0.9</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="formation-item">
+                                    <div class="formation-name">5-4-1 (78'-90')</div>
+                                    <div class="formation-stats">
+                                        <div class="stat-item">
+                                            <span class="stat-label">Владение</span>
+                                            <span class="stat-value">42%</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Удары</span>
+                                            <span class="stat-value">2</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Голы</span>
+                                            <span class="stat-value">0</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">xG</span>
+                                            <span class="stat-value">0.2</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tactics-analysis">
+                                <p>Переход на схему 4-3-3 во втором тайме привел к повышению контроля мяча (с 55% до 62%) и увеличению количества создаваемых моментов. Позднее переключение на оборонительную 5-4-1 было эффективным для сохранения преимущества в счете.</p>
+                                <div class="tactics-recommendations">
+                                    <h5>Рекомендации</h5>
+                                    <ul>
+                                        <li>Схема 4-3-3 показала наилучший баланс между атакой и обороной</li>
+                                        <li>Переход на 5-4-1 стоит применять только в последние 10-15 минут для сохранения результата</li>
+                                        <li>Необходимо улучшить взаимодействие крайних защитников с вингерами при схеме 4-4-2</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tactical-changes">
+                            <h4>Эффективность тактических изменений</h4>
+                            <div class="changes-timeline">
+                                <!-- График или таймлайн эффективности изменений -->
+                            </div>
+                            <table class="changes-table">
+                                <thead>
+                                    <tr>
+                                        <th>Время</th>
+                                        <th>Изменение</th>
+                                        <th>Состояние матча</th>
+                                        <th>Эффект</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>46'</td>
+                                        <td>4-4-2 → 4-3-3</td>
+                                        <td>1:0</td>
+                                        <td>Положительный (увеличение владения и создание голевого момента)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>60'</td>
+                                        <td>Инструкция "Прессинговать выше"</td>
+                                        <td>1:0</td>
+                                        <td>Смешанный (более агрессивный отбор, но и пропущенный гол)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>78'</td>
+                                        <td>4-3-3 → 5-4-1</td>
+                                        <td>2:1</td>
+                                        <td>Положительный (удержание преимущества)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="development-screen" class="screen">
+                <div class="section-header">
+                    <h2>Развитие игроков</h2>
+                    <div class="actions">
+                        <select id="development-period">
+                            <option value="last-match">Последний матч</option>
+                            <option value="last-3">Последние 3 матча</option>
+                            <option value="all">Весь сезон</option>
+                        </select>
+                        <button class="secondary-button">Экспорт отчета</button>
+                    </div>
+                </div>
+                
+                <div class="development-container">
+                    <div class="development-overview">
+                        <h3>Общий прогресс команды</h3>
+                        <div class="progress-charts">
+                            <div class="chart-container">
+                                <h4>Развитие навыков</h4>
+                                <canvas id="skills-radar-chart"></canvas>
+                            </div>
+                            <div class="chart-container">
+                                <h4>Тактическое понимание</h4>
+                                <canvas id="tactical-progress-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="team-insights">
+                            <h4>Ключевые наблюдения</h4>
+                            <ul>
+                                <li>Наибольший прогресс команда показала в тактическом понимании (+5%) и позиционировании (+4%)</li>
+                                <li>Улучшение в принятии решений и скорости мышления</li>
+                                <li>Необходима дальнейшая работа над точностью передач и физической выносливостью</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="individual-development">
+                        <h3>Индивидуальный прогресс</h3>
+                        <div class="player-filters">
+                            <div class="filter-buttons">
+                                <button class="filter-button active" data-filter="all">Все игроки</button>
+                                <button class="filter-button" data-filter="most-improved">Наибольший прогресс</button>
+                                <button class="filter-button" data-filter="high-potential">Высокий потенциал</button>
+                                <button class="filter-button" data-filter="need-attention">Требуют внимания</button>
+                            </div>
+                            <div class="search-filter">
+                                <input type="text" placeholder="Поиск игрока...">
+                            </div>
+                        </div>
+                        
+                        <div class="player-development-cards">
+                            <div class="player-dev-card">
+                                <div class="player-dev-header">
+                                    <div class="player-number">10</div>
+                                    <h4>Дамир Ахметов</h4>
+                                    <div class="position">ЦП</div>
+                                </div>
+                                <div class="attribute-changes">
+                                    <div class="attribute-change positive">
+                                        <span class="attribute-name">Видение поля</span>
+                                        <span class="change-value">+3</span>
+                                    </div>
+                                    <div class="attribute-change positive">
+                                        <span class="attribute-name">Тактическое понимание</span>
+                                        <span class="change-value">+2</span>
+                                    </div>
+                                    <div class="attribute-change positive">
+                                        <span class="attribute-name">Точность паса</span>
+                                        <span class="change-value">+1</span>
+                                    </div>
+                                    <div class="attribute-change neutral">
+                                        <span class="attribute-name">Выносливость</span>
+                                        <span class="change-value">0</span>
+                                    </div>
+                                </div>
+                                <div class="development-feedback">
+                                    <p>Дамир существенно улучшил тактическое понимание и видение поля. Это положительно сказалось на его роли плеймейкера. Продолжает успешно адаптироваться к игровой схеме.</p>
+                                </div>
+                                <div class="recommendations">
+                                    <h5>Рекомендации</h5>
+                                    <ul>
+                                        <li>Работать над выносливостью для более стабильной игры во втором тайме</li>
+                                        <li>Увеличить количество ударов из-за пределов штрафной</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="player-dev-card">
+                                <div class="player-dev-header">
+                                    <div class="player-number">7</div>
+                                    <h4>Казбек Абдуллаев</h4>
+                                    <div class="position">ПФ</div>
+                                </div>
+                                <div class="attribute-changes">
+                                    <div class="attribute-change positive">
+                                        <span class="attribute-name">Завершение атак</span>
+                                        <span class="change-value">+4</span>
+                                    </div>
+                                    <div class="attribute-change positive">
+                                        <span class="attribute-name">Выбор позиции</span>
+                                        <span class="change-value">+3</span>
+                                    </div>
+                                    <div class="attribute-change positive">
+                                        <span class="attribute-name">Скорость</span>
+                                        <span class="change-value">+2</span>
+                                    </div>
+                                    <div class="attribute-change negative">
+                                        <span class="attribute-name">Игра головой</span>
+                                        <span class="change-value">-1</span>
+                                    </div>
+                                </div>
+                                <div class="development-feedback">
+                                    <p>Казбек показал значительный прогресс в завершении атак и выборе позиции, что подтверждается его результативностью. Его физические показатели также улучшаются.</p>
+                                </div>
+                                <div class="recommendations">
+                                    <h5>Рекомендации</h5>
+                                    <ul>
+                                        <li>Продолжать работу над игрой головой и верховыми единоборствами</li>
+                                        <li>Улучшать взаимодействие с партнером по атаке</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <!-- Дополнительные карточки развития игроков будут добавлены динамически -->
+                        </div>
+                    </div>
+                    
+                    <div class="development-recommendations">
+                        <h3>Рекомендации для тренировок</h3>
+                        <div class="training-focus">
+                            <div class="focus-item">
+                                <h4>Фокус для командных тренировок</h4>
+                                <ul>
+                                    <li>Переходы из обороны в атаку через центральную зону</li>
+                                    <li>Оборона при стандартных положениях</li>
+                                    <li>Прессинг в средней трети поля</li>
+                                </ul>
+                            </div>
+                            <div class="focus-item">
+                                <h4>Индивидуальные тренировки</h4>
+                                <ul>
+                                    <li><strong>Защитники:</strong> Позиционирование при высоком прессинге</li>
+                                    <li><strong>Полузащитники:</strong> Быстрое принятие решений при переходе в атаку</li>
+                                    <li><strong>Нападающие:</strong> Завершение атак и игра головой</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="training-drills">
+                            <h4>Рекомендуемые упражнения</h4>
+                            <div class="drill-cards">
+                                <div class="drill-card">
+                                    <h5>Прессинг в средней трети</h5>
+                                    <p>Упражнение 8 на 8 с фокусом на компактный прессинг в средней зоне поля. Цель: отобрать мяч максимально быстро и перейти в атаку.</p>
+                                </div>
+                                <div class="drill-card">
+                                    <h5>Быстрые переходы</h5>
+                                    <p>Упражнение на переход из обороны в атаку с ограничением касаний. Развивает скорость мышления и точность передач под давлением.</p>
+                                </div>
+                                <div class="drill-card">
+                                    <h5>Завершение атак</h5>
+                                    <p>Серия упражнений на удары по воротам из разных позиций, включая завершение после кроссов и игру головой.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <div id="notifications" class="notifications-container">
+            <!-- Уведомления будут добавляться динамически -->
+        </div>
+    </div>
+    
+    <script type="module" src="js/config.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
